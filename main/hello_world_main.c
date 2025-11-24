@@ -30,9 +30,11 @@ static const char *TAG = "RELAY_DEMO";
 void gpio_init() {
     // Настройка контактов реле
     for (int i = 0; i < num_relays; i++) {
+        gpio_reset_pin(relay_pins[i]); // Сброс пина, отключает JTAG на GPIO 12/13
         gpio_set_direction(relay_pins[i], GPIO_MODE_OUTPUT);
     }
     // Настройка контакта LED
+    gpio_reset_pin(LED_PIN);
     gpio_set_direction(LED_PIN, GPIO_MODE_OUTPUT);
 
     // Выключение всех реле и LED
